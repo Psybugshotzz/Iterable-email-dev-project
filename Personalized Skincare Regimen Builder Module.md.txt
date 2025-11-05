@@ -1,0 +1,22 @@
+{{!-- ===============================================================
+  TEMPLATE: Skincare Regimen Builder
+  PURPOSE:  Personalized skincare suggestions by skin type and environment.
+================================================================= --}}
+
+<h1>Hi {{first_name}}, your skincare just got smarter 💧</h1>
+
+{{#eq skin_type "Dry"}}
+  <p>Your skin deserves extra hydration. Pair your {{last_purchase_category}} with our <strong>Deep Moisture Cream</strong>.</p>
+{{else eq skin_type "Oily"}}
+  <p>Keep shine under control! Try our <strong>Oil Balancing Toner</strong> with your {{last_purchase_category}}.</p>
+{{else}}
+  <p>Explore our balanced care line crafted for your {{skin_type}} skin.</p>
+{{/eq}}
+
+{{#eq weather_condition "Cold"}}
+  <p>Pro tip: Protect your skin barrier during colder days with rich emollients.</p>
+{{else if (eq weather_condition "Humid")}}
+  <p>Humidity high? Lightweight serums work best for breathable care.</p>
+{{/if}}
+
+<p>You currently have {{loyalty_points}} points — redeem for free samples at checkout.</p>

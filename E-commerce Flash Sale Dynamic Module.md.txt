@@ -1,0 +1,16 @@
+{{!-- Flash Sale Personalized Email --}}
+{{#if (gt (diff (now) last_activity "days") 30)}}
+  <p>We miss you, {{first_name}}! Here’s something special to bring you back.</p>
+{{else}}
+  <p>Welcome back, {{first_name}}! Your personalized flash sale starts now.</p>
+{{/if}}
+
+<p>Since you love {{last_category_bought}}, we’ve curated special offers just for you.</p>
+
+{{#if (eq loyalty_tier "Platinum")}}
+  <a href="{{early_access_url}}" class="btn">Access Platinum Early Sale</a>
+{{else}}
+  <a href="{{sale_url}}" class="btn">Shop the Flash Sale</a>
+{{/if}}
+
+<img src="{{favorite_color_image_url}}" alt="Your favorite {{favorite_color}} style">

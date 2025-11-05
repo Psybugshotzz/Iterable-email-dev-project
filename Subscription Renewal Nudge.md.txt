@@ -1,0 +1,24 @@
+{{!-- SaaS Renewal Nudge --}}
+<h1>Hi {{first_name}}, your {{plan_type}} plan is renewing soon!</h1>
+
+{{#if (gt usage_percentage 80)}}
+  <p>You’ve used {{usage_percentage}}% of your current plan. Consider upgrading to maximize performance.</p>
+{{/if}}
+
+{{#if (lte (diff renewal_date (now) "days") 7)}}
+  <a href="{{renewal_link}}" class="btn">Renew My Plan</a>
+{{/if}}
+
+{{#if (or (eq plan_type "Pro") (eq plan_type "Enterprise"))}}
+  <p>Your account manager, {{account_manager_name}}, is here to help if you have any questions.</p>
+{{/if}}
+
+{{#eq region "US"}}
+  <p>Support: +1-800-555-1234</p>
+{{/eq}}
+{{#eq region "EU"}}
+  <p>Support: +44-20-555-5678</p>
+{{/eq}}
+{{#eq region "Asia"}}
+  <p>Support: +65-555-7890</p>
+{{/eq}}
